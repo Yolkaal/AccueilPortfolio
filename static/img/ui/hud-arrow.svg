@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46 36">
+  <!-- points right; mirrored in CSS for "previous" -->
+  <g fill="#fff">
+    <!-- tail diamond -->
+    <path d="M0 18 L4 14 L8 18 L4 22 Z"/>
+    <!-- thin outer chevron -->
+    <path d="M12 6 L24 18 L12 30 L10 28 L20 18 L10 8 Z"/>
+    <!-- bold notched arrowhead -->
+    <path d="M26 2 L46 18 L26 34 L32 18 Z"/>
+  </g>
+</svg>
