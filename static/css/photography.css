@@ -1,0 +1,180 @@
+/* =========================================================
+   GAME PHOTOGRAPHY (game_photography.html)
+   ========================================================= */
+
+main {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: clamp(3rem, 8vh, 5rem) var(--gutter) 0;
+}
+
+/* ---------- Groups (same look as the quest groups) ---------- */
+.photo-group + .photo-group { margin-top: 4.5rem; }
+
+.photo-group__title {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin: 0 0 1.5rem;
+    font-size: 1.6rem;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    color: var(--gold);
+}
+
+/* knotwork ornament in front of the group title */
+.photo-group__title::before {
+    content: "";
+    flex: 0 0 auto;
+    width: 9.5rem;
+    aspect-ratio: 600 / 176;
+    background: var(--gold);
+    -webkit-mask: url("../img/ornaments/knotwork.webp") center / contain no-repeat;
+            mask: url("../img/ornaments/knotwork.webp") center / contain no-repeat;
+    opacity: 0.9;
+}
+
+/* rule that runs to the right of the group title */
+.photo-group__title::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold-line), transparent);
+}
+
+@media (max-width: 600px) {
+    .photo-group__title::before { width: 6.5rem; }
+}
+
+/* ---------- Viewer: one big shot + filmstrip ---------- */
+.photo-viewer { position: relative; }
+
+.pv-stage {
+    position: relative;
+    margin: 0;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #000;
+    border: 1px solid var(--line);
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.9);
+}
+
+.pv-link { display: block; height: 100%; cursor: zoom-in; }
+
+.pv-main {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.25s ease;
+}
+
+.pv-main.is-loading { opacity: 0; }
+
+/* prev / next: full-height side zones, same as the carousels */
+.pv-nav {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 12%;
+    min-width: 56px;
+    border: 0;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.pv-prev { left: 0;  background: linear-gradient(90deg,  rgba(0, 0, 0, 0.55), transparent); }
+.pv-next { right: 0; background: linear-gradient(270deg, rgba(0, 0, 0, 0.55), transparent); }
+
+.pv-stage:hover .pv-nav,
+.pv-nav:focus-visible { opacity: 1; }
+
+/* caption + counter */
+.pv-info {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem 0.2rem 1rem;
+}
+
+.pv-caption {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text);
+}
+
+.pv-count {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    letter-spacing: 0.2em;
+    color: var(--text-faint);
+    white-space: nowrap;
+}
+
+.pv-index { color: var(--gold); }
+
+/* filmstrip */
+.pv-strip {
+    display: flex;
+    gap: 0.6rem;
+    padding: 0.2rem 0.2rem 0.8rem;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+}
+
+.pv-thumb {
+    flex: 0 0 auto;
+    width: 150px;
+    padding: 0;
+    border: 1px solid var(--line);
+    background: #000;
+    cursor: pointer;
+    scroll-snap-align: start;
+    opacity: 0.45;
+    transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.pv-thumb img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.pv-thumb:hover,
+.pv-thumb:focus-visible { opacity: 0.85; }
+
+.pv-thumb[aria-current="true"] {
+    opacity: 1;
+    border-color: var(--gold-line);
+}
+
+/* ---------- Empty state ---------- */
+.photo-empty {
+    margin: 0;
+    padding: 3rem 0;
+    text-align: center;
+    font-family: var(--font-display);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+}
+
+.photo-viewer:empty { display: none; }
+.photo-viewer:has(.pv-thumb) + .photo-empty { display: none; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 760px) {
+    .pv-nav { opacity: 1; width: 18%; }
+    .pv-thumb { width: 110px; }
+    .pv-info { flex-direction: column; gap: 0.3rem; }
+    .pv-caption { font-size: 1rem; }
+}
