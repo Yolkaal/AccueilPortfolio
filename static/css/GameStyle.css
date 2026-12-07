@@ -26,20 +26,16 @@
 }
 
 /* knotwork ornament in front of the group title */
-.quest-group__title::before {
-    content: "";
+.quest-group__title .knotwork {
     flex: 0 0 auto;
     width: 9.5rem;
+    height: auto;
     aspect-ratio: 600 / 176;
-    /* the image is used as a stencil, painted in gold */
-    background: var(--gold);
-    -webkit-mask: url("../img/ornaments/knotwork.webp") center / contain no-repeat;
-            mask: url("../img/ornaments/knotwork.webp") center / contain no-repeat;
     opacity: 0.9;
 }
 
 @media (max-width: 600px) {
-    .quest-group__title::before { width: 6.5rem; }
+    .quest-group__title .knotwork { width: 6.5rem; }
 }
 
 /* rule that runs to the right of the group title */
