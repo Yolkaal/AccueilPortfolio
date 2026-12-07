@@ -1,13 +1,54 @@
+/* =========================================================
+   DESIGN TOKENS — "Yolkaal's Shelter"
+   Monochrome RPG menu theme: white on black, thin fading rules,
+   condensed uppercase type. No colour accent on purpose:
+   selection = brighter white.
+   Loaded first on every page.
+   ========================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Metamorphous&family=Fondamento&family=Barlow+Condensed:wght@300;400;500;600&family=Barlow:ital,wght@0,300;0,400;0,500;1,300&family=IBM+Plex+Mono:wght@400&display=swap');
+
 :root {
-    --color-primary: #a6efd1;
-    --color-secondary: #def1ff;
-    --color-primary-shadow: #104e3d;
-    --color-secondary-shadow: #3f464a;
-    --font-title-main:"Audiowide", monospace;
-    --font-title-secondary: "Press Start 2P", monospace;
-    --font-main: 'Arial', sans-serif;
-    --spacing-base: 1vw;
-    --headerGap : 2vw;
+    /* --- Greys --- */
+    --bg:            #070707;
+    --bg-elevated:   #0e0e0e;
+    --surface:       rgba(0, 0, 0, 0.55);
+    --surface-hover: rgba(255, 255, 255, 0.04);
+
+    --text:          #ededed;
+    --text-muted:    #a3a3a3;
+    --text-faint:    #636363;
+
+    --line-rgb:      255, 255, 255;
+    --line:          rgba(var(--line-rgb), 0.14);
+    --line-strong:   rgba(var(--line-rgb), 0.45);
+
+    /* the "accent" is simply pure white */
+    --accent:        #ffffff;
+    --on-accent:     #000000;
+
+    /* pale gold, only for section headings */
+    --gold:          #d2b47a;
+    --gold-line:     rgba(210, 180, 122, 0.6);
+
+    /* fading horizontal rule, used everywhere */
+    --rule: linear-gradient(90deg, transparent, var(--line-strong) 20%, var(--line-strong) 80%, transparent);
+
+    /* --- Legacy names (still referenced in the pages) --- */
+    --color-primary:   var(--accent);
+    --color-secondary: var(--text);
+
+    /* --- Type --- */
+    --font-title:   "Fondamento", Georgia, serif;          /* titles */
+    --font-epic:    "Metamorphous", Georgia, serif;   /* home title only */
+    --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;   /* menus, labels */
+    --font-body:    "Barlow", "Segoe UI", sans-serif;
+    --font-mono:    "IBM Plex Mono", ui-monospace, monospace;
+
+    /* --- Layout --- */
+    --container: 1080px;
+    --gutter:    clamp(1rem, 4vw, 2.5rem);
+    --ease:      cubic-bezier(.2, .8, .2, 1);
+
+    /* used by the arrow buttons on the "Me" page */
     --active: 0;
-    --title-color: linear-gradient(#ffc684, #9d93ff);
 }

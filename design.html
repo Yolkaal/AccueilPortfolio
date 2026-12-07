@@ -2,14 +2,17 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Yolkaal's shelter</title>
+    <title>3D &amp; 2D Art · Yolkaal's Shelter</title>
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="static/img/favicon-32.png">
+    <link rel="apple-touch-icon" href="static/img/apple-touch-icon.png">
+    <meta name="theme-color" content="#07090c">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="static/css/variables.css">
     <link rel="stylesheet" href="static/css/HeaderStyle.css">
     <link rel="stylesheet" href="static/css/FooterStyle.css">
     <link rel="stylesheet" href="static/css/GenrericBody.css">
-    <link rel="stylesheet" href="static/css/design.css">
-    <link rel="stylesheet" href="static/css/carroussel.css">
+    <link rel="stylesheet" href="static/css/photography.css">
 </head>
 <body>
 <header>
@@ -26,10 +29,10 @@
             <a href="projects.html" class="menu__link">Projects</a>
         </div>
         <div class="titre_menu">
-            <a href="skills-framework.html" class="menu__link">BUT Skills Framework</a>
+            <a href="design.html" class="menu__link">3D & 2D art</a>
         </div>
         <div class="titre_menu">
-            <a href="design.html" class="menu__link">3D & 2D art</a>
+            <a href="game_photography.html" class="menu__link">Photography</a>
         </div>
         <div class="titre_menu">
             <a href="me.htm" class="menu__link">Me</a>
@@ -40,70 +43,119 @@
 
 
 <main>
-    <article>
-        <div class="title">
-            <h2>Minecraft Map Built and Rendered in Blender for a WebGL Portfolio</h2>
-        </div>
+    <h1>3D &amp; 2D Art</h1>
 
-        <div class="carousel">
-            <div class="slides">
-                <img src="static/img/Illustrations_Projets/Portfolio%20WebGL%20minecraft.png">
-                <img src="static/img/Illustrations_Projets/mcmap1.png">
-                <img src="static/img/Illustrations_Projets/mcmap3.png">
-                <img src="static/img/Illustrations_Projets/Portfolio%20WebGL%20minecraft%202.png">
-
+    <section class="photo-group">
+        <h2 class="photo-group__title">Minecraft Map</h2>
+        <div class="photo-viewer" aria-label="Minecraft Map images">
+            <figure class="pv-stage">
+                <a class="pv-link" href="static/img/Illustrations_Projets/Portfolio%20WebGL%20minecraft.webp" target="_blank" rel="noopener">
+                    <img class="pv-main" src="static/img/Illustrations_Projets/Portfolio%20WebGL%20minecraft.webp" alt="Minecraft Map, image 1">
+                </a>
+                <button class="pv-nav pv-prev" type="button" aria-label="Previous image">❮</button>
+                <button class="pv-nav pv-next" type="button" aria-label="Next image">❯</button>
+            </figure>
+            <div class="pv-info">
+                <p class="pv-caption">Built and rendered in Blender for a WebGL project</p>
+                <p class="pv-count"><span class="pv-index">01</span> / 04</p>
             </div>
-
-            <button class="prev buttonCarroussel" onclick="prevSlide()">❮</button>
-            <button class="next buttonCarroussel" onclick="nextSlide()">❯</button>
-        </div>
-    </article>
-    <article>
-        <div class="title">
-
-            <h2>Custom Minecraft Skins Based on Original Character Designs</h2>
-        </div>
-        <div class="carousel">
-            <div class="slides">
-                <img src="static/img/Illustrations_Projets/mcskin1.png">
-                <img src="static/img/Illustrations_Projets/mcskin2.png">
+            <div class="pv-strip">
+                <button class="pv-thumb" type="button" data-full="static/img/Illustrations_Projets/Portfolio%20WebGL%20minecraft.webp" data-caption="Built and rendered in Blender for a WebGL project" aria-current="true">
+                    <img loading="lazy" src="static/img/Illustrations_Projets/Portfolio%20WebGL%20minecraft.webp" alt="Minecraft Map, image 1">
+                </button>
+                <button class="pv-thumb" type="button" data-full="static/img/Illustrations_Projets/mcmap1.webp" data-caption="Built and rendered in Blender for a WebGL project">
+                    <img loading="lazy" src="static/img/Illustrations_Projets/mcmap1.webp" alt="Minecraft Map, image 2">
+                </button>
+                <button class="pv-thumb" type="button" data-full="static/img/Illustrations_Projets/mcmap3.webp" data-caption="Built and rendered in Blender for a WebGL project">
+                    <img loading="lazy" src="static/img/Illustrations_Projets/mcmap3.webp" alt="Minecraft Map, image 3">
+                </button>
+                <button class="pv-thumb" type="button" data-full="static/img/Illustrations_Projets/Portfolio%20WebGL%20minecraft%202.webp" data-caption="Built and rendered in Blender for a WebGL project">
+                    <img loading="lazy" src="static/img/Illustrations_Projets/Portfolio%20WebGL%20minecraft%202.webp" alt="Minecraft Map, image 4">
+                </button>
             </div>
+        </div>
+    </section>
 
-            <button class="prev buttonCarroussel" onclick="prevSlide()">❮</button>
-            <button class="next buttonCarroussel" onclick="nextSlide()">❯</button>
-        </div>
-    </article>
-    <article>
-        <div class="title">
-            <h2>Custom VRChat avatar created in Unity with VRC SDK</h2>
-        </div>
-        <div class="carousel">
-            <div class="slides">
-                <img src="static/img/Illustrations_Projets/vrc.png">
-                <img src="static/img/Illustrations_Projets/vrc3.png">
-                <img src="static/img/Illustrations_Projets/vrc4.png">
+    <section class="photo-group">
+        <h2 class="photo-group__title">Minecraft Skins</h2>
+        <div class="photo-viewer" aria-label="Minecraft Skins images">
+            <figure class="pv-stage">
+                <a class="pv-link" href="static/img/Illustrations_Projets/mcskin1.webp" target="_blank" rel="noopener">
+                    <img class="pv-main" src="static/img/Illustrations_Projets/mcskin1.webp" alt="Minecraft Skins, image 1">
+                </a>
+                <button class="pv-nav pv-prev" type="button" aria-label="Previous image">❮</button>
+                <button class="pv-nav pv-next" type="button" aria-label="Next image">❯</button>
+            </figure>
+            <div class="pv-info">
+                <p class="pv-caption">Custom skins based on original character designs</p>
+                <p class="pv-count"><span class="pv-index">01</span> / 02</p>
             </div>
-
-            <button class="prev buttonCarroussel" onclick="prevSlide()">❮</button>
-            <button class="next buttonCarroussel" onclick="nextSlide()">❯</button>
-        </div>
-    </article>
-    <article>
-        <div class="title">
-            <h2>The Finals-Inspired Mask — 3D Model Created in Blender</h2>
-        </div>
-        <div class="carousel">
-            <div class="slides">
-                <img src="static/img/Illustrations_Projets/thefinalsmask.webp">
-                <img src="static/img/Illustrations_Projets/thefinals.png">
-                <img src="static/img/Illustrations_Projets/thefinals3.png">
+            <div class="pv-strip">
+                <button class="pv-thumb" type="button" data-full="static/img/Illustrations_Projets/mcskin1.webp" data-caption="Custom skins based on original character designs" aria-current="true">
+                    <img loading="lazy" src="static/img/Illustrations_Projets/mcskin1.webp" alt="Minecraft Skins, image 1">
+                </button>
+                <button class="pv-thumb" type="button" data-full="static/img/Illustrations_Projets/mcskin2.webp" data-caption="Custom skins based on original character designs">
+                    <img loading="lazy" src="static/img/Illustrations_Projets/mcskin2.webp" alt="Minecraft Skins, image 2">
+                </button>
             </div>
-
-            <button class="prev buttonCarroussel" onclick="prevSlide()">❮</button>
-            <button class="next buttonCarroussel" onclick="nextSlide()">❯</button>
         </div>
-    </article>
+    </section>
 
+    <section class="photo-group">
+        <h2 class="photo-group__title">VRChat Avatar</h2>
+        <div class="photo-viewer" aria-label="VRChat Avatar images">
+            <figure class="pv-stage">
+                <a class="pv-link" href="static/img/Illustrations_Projets/vrc.webp" target="_blank" rel="noopener">
+                    <img class="pv-main" src="static/img/Illustrations_Projets/vrc.webp" alt="VRChat Avatar, image 1">
+                </a>
+                <button class="pv-nav pv-prev" type="button" aria-label="Previous image">❮</button>
+                <button class="pv-nav pv-next" type="button" aria-label="Next image">❯</button>
+            </figure>
+            <div class="pv-info">
+                <p class="pv-caption">Custom avatar created in Unity with the VRC SDK</p>
+                <p class="pv-count"><span class="pv-index">01</span> / 03</p>
+            </div>
+            <div class="pv-strip">
+                <button class="pv-thumb" type="button" data-full="static/img/Illustrations_Projets/vrc.webp" data-caption="Custom avatar created in Unity with the VRC SDK" aria-current="true">
+                    <img loading="lazy" src="static/img/Illustrations_Projets/vrc.webp" alt="VRChat Avatar, image 1">
+                </button>
+                <button class="pv-thumb" type="button" data-full="static/img/Illustrations_Projets/vrc3.webp" data-caption="Custom avatar created in Unity with the VRC SDK">
+                    <img loading="lazy" src="static/img/Illustrations_Projets/vrc3.webp" alt="VRChat Avatar, image 2">
+                </button>
+                <button class="pv-thumb" type="button" data-full="static/img/Illustrations_Projets/vrc4.webp" data-caption="Custom avatar created in Unity with the VRC SDK">
+                    <img loading="lazy" src="static/img/Illustrations_Projets/vrc4.webp" alt="VRChat Avatar, image 3">
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="photo-group">
+        <h2 class="photo-group__title">The Finals Mask</h2>
+        <div class="photo-viewer" aria-label="The Finals Mask images">
+            <figure class="pv-stage">
+                <a class="pv-link" href="static/img/Illustrations_Projets/thefinalsmask.webp" target="_blank" rel="noopener">
+                    <img class="pv-main" src="static/img/Illustrations_Projets/thefinalsmask.webp" alt="The Finals Mask, image 1">
+                </a>
+                <button class="pv-nav pv-prev" type="button" aria-label="Previous image">❮</button>
+                <button class="pv-nav pv-next" type="button" aria-label="Next image">❯</button>
+            </figure>
+            <div class="pv-info">
+                <p class="pv-caption">Inspired by The Finals — 3D model created in Blender</p>
+                <p class="pv-count"><span class="pv-index">01</span> / 03</p>
+            </div>
+            <div class="pv-strip">
+                <button class="pv-thumb" type="button" data-full="static/img/Illustrations_Projets/thefinalsmask.webp" data-caption="Inspired by The Finals — 3D model created in Blender" aria-current="true">
+                    <img loading="lazy" src="static/img/Illustrations_Projets/thefinalsmask.webp" alt="The Finals Mask, image 1">
+                </button>
+                <button class="pv-thumb" type="button" data-full="static/img/Illustrations_Projets/thefinals.webp" data-caption="Inspired by The Finals — 3D model created in Blender">
+                    <img loading="lazy" src="static/img/Illustrations_Projets/thefinals.webp" alt="The Finals Mask, image 2">
+                </button>
+                <button class="pv-thumb" type="button" data-full="static/img/Illustrations_Projets/thefinals3.webp" data-caption="Inspired by The Finals — 3D model created in Blender">
+                    <img loading="lazy" src="static/img/Illustrations_Projets/thefinals3.webp" alt="The Finals Mask, image 3">
+                </button>
+            </div>
+        </div>
+    </section>
 </main>
 
 <footer>
@@ -117,5 +169,6 @@
     </div>
 </footer>
 <script src="static/js/carroussel.js"></script>
+<script src="static/js/photography.js"></script>
 </body>
 </html>

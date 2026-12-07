@@ -1,56 +1,334 @@
-/* ========== Body & animated stars ========== */
+/* =========================================================
+   BASE + SHARED COMPONENTS (loaded on every page)
+   ========================================================= */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    scrollbar-color: #2b2b2b var(--bg);
+    scrollbar-width: thin;
+}
 
 body {
     display: flex;
     flex-direction: column;
-    background:
-            radial-gradient(ellipse at 20% 30%, rgba(94, 34, 0, 0.35), transparent 60%),
-            radial-gradient(ellipse at 80% 70%, rgba(0, 18, 90, 0.35), transparent 60%),
-            radial-gradient(ellipse at 50% 50%, rgba(67, 0, 32, 0.25), transparent 70%),
-            linear-gradient(180deg, #000000 0%, #020222 40%, #000000 100%);
-    margin: 0;
-    font-family: "Electrolize", monospace;
-    color: white;
-    font-size : clamp(1.5rem, 1vw, 3rem);
-    background-attachment: fixed;
     min-height: 100vh;
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 1.08rem;
+    font-weight: 300;
+    line-height: 1.65;
+    color: var(--text);
+    background-color: var(--bg);
+    /* soft grey smoke */
+    background-image:
+        radial-gradient(900px 500px at 20% 0%, rgba(255, 255, 255, 0.05), transparent 70%),
+        radial-gradient(800px 600px at 85% 60%, rgba(255, 255, 255, 0.035), transparent 70%);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
 }
 
+/* slow falling snow */
 body::before {
+    content: "";
+    position: fixed;
+    inset: -20px 0 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.35;
+    background-image:
+        radial-gradient(1.5px 1.5px at 20px 30px,  #fff 50%, transparent 51%),
+        radial-gradient(1px 1px     at 140px 90px, #fff 50%, transparent 51%),
+        radial-gradient(2px 2px     at 260px 160px, #fff 50%, transparent 51%),
+        radial-gradient(1px 1px     at 80px 220px, #fff 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 330px 40px, #fff 50%, transparent 51%),
+        radial-gradient(1px 1px     at 200px 300px, #fff 50%, transparent 51%);
+    background-size: 360px 360px, 420px 420px, 500px 500px, 380px 380px, 460px 460px, 540px 540px;
+    animation: snow 70s linear infinite;
+}
+
+@keyframes snow {
+    to { background-position: 60px 360px, -40px 420px, 50px 500px, -30px 380px, 40px 460px, -60px 540px; }
+}
+
+/* vignette */
+body::after {
     content: "";
     position: fixed;
     inset: 0;
     z-index: -1;
     pointer-events: none;
-
-    background:
-            radial-gradient(2px 2px at 20px 30px, #fff 50%, transparent 51%) 0 0 / 400px 400px,
-            radial-gradient(2px 2px at 120px 80px, #ffb5b5 50%, transparent 51%) 0 0 / 550px 550px,
-            radial-gradient(1px 1px at 200px 200px, #fff 50%, transparent 51%) 0 0 / 600px 600px,
-            radial-gradient(2px 2px at 340px 140px, #9effd8 50%, transparent 51%) 0 0 / 470px 470px,
-            radial-gradient(1px 1px at 50px 300px, #afffa9 50%, transparent 51%) 0 0 / 520px 520px,
-            radial-gradient(2px 2px at 400px 40px, #fff 50%, transparent 51%) 0 0 / 680px 680px,
-            radial-gradient(2px 2px at 60px 90px, #b6afff 50%, transparent 51%) 0 0 / 730px 730px,
-            radial-gradient(1px 1px at 190px 150px, #fff 50%, transparent 51%) 0 0 / 620px 620px,
-            radial-gradient(2px 2px at 300px 50px, #efc7ff 50%, transparent 51%) 0 0 / 540px 540px,
-            radial-gradient(1.5px 1.5px at 260px 260px, #fff 50%, transparent 51%) 0 0 / 590px 590px;
-
-    animation: stars 60s linear infinite;
-    opacity: 0.95;
-    mix-blend-mode: screen;
-    will-change: background-position;
+    background: radial-gradient(ellipse at center, transparent 50%, rgba(0, 0, 0, 0.75) 100%);
 }
 
-main{
+main {
     flex: 1;
+    width: 100%;
 }
 
+::selection {
+    background: #fff;
+    color: #000;
+}
 
-@keyframes stars {
-    from {
-        background-position: 0 0;
+img { max-width: 100%; }
+
+a { color: var(--text); }
+
+h1, h2, h3 {
+    font-family: var(--font-title);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: 0.01em;
+    text-transform: none;
+    color: var(--text);
+    margin: 0 0 0.75rem;
+}
+
+h2 { font-size: 1.6rem; }
+
+p { margin: 0 0 1rem; }
+
+strong { color: var(--text); font-weight: 500; }
+
+code {
+    font-family: var(--font-mono);
+    font-size: 0.84em;
+    padding: 0.05em 0.35em;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--line);
+}
+
+ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 0 0 1rem;
+}
+
+ul li {
+    position: relative;
+    padding-left: 1.4rem;
+    margin-bottom: 0.55rem;
+    color: var(--text-muted);
+}
+
+ul li::before {
+    content: "";
+    position: absolute;
+    left: 0.15rem;
+    top: 0.68em;
+    width: 5px;
+    height: 5px;
+    border: 1px solid var(--text-muted);
+    transform: rotate(45deg);
+}
+
+ul br { display: none; }
+
+:focus-visible {
+    outline: 1px solid #fff;
+    outline-offset: 4px;
+}
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: #2b2b2b; }
+::-webkit-scrollbar-thumb:hover { background: #555; }
+
+/* =========================================================
+   PAGE TITLE — centred, between two fading rules
+   ========================================================= */
+main > h1,
+main > section > h1 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.75rem;
+    margin: 0 0 3rem;
+    font-family: var(--font-title);
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+    text-align: center;
+    color: var(--text);
+}
+
+main > h1::before,
+main > h1::after,
+main > section > h1::before,
+main > section > h1::after {
+    content: "";
+    flex: 1 1 0;
+    min-width: 1.5rem;
+    max-width: 240px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-line));
+}
+
+main > h1::after,
+main > section > h1::after { transform: scaleX(-1); }
+
+/* =========================================================
+   PANEL — dark translucent block framed by fading rules
+   (top and bottom only, no box)
+   ========================================================= */
+.descriptor,
+.MainText,
+aside,
+.contact-card {
+    position: relative;
+    background: var(--surface);
+    border: 0;
+}
+
+.descriptor::before,
+.descriptor::after,
+.MainText::before,
+.MainText::after,
+aside::after,
+.contact-card::before,
+.contact-card::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--rule);
+}
+
+.descriptor::before,
+.MainText::before,
+.contact-card::before { top: 0; }
+
+.descriptor::after,
+.MainText::after,
+aside::after,
+.contact-card::after { bottom: 0; }
+
+/* heading inside a panel */
+.descriptor h2,
+.MainText h1 {
+    font-size: clamp(1.5rem, 2.6vw, 1.95rem);
+    font-weight: 400;
+    margin-bottom: 1.1rem;
+    padding-bottom: 0.55rem;
+    background: linear-gradient(90deg, var(--gold-line), transparent) left bottom / 90px 1px no-repeat;
+}
+
+/* =========================================================
+   MENU ENTRY — grey text; selected = white text on a band
+   framed by two fading rules
+   <a class="button"><span class="button_lg"><span class="button_sl"></span>
+   <span class="button_text">Label</span></span></a>
+   ========================================================= */
+.button {
+    display: inline-block;
+    appearance: none;
+    -webkit-appearance: none;
+    background: none;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    font: inherit;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button_lg {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.65rem 1.75rem;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 400;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    line-height: 1;
+    color: var(--text-muted);
+    transition: color 0.15s ease;
+}
+
+/* selection band */
+.button_sl {
+    position: absolute;
+    inset: 0;
+    background:
+        var(--rule) top    / 100% 1px no-repeat,
+        var(--rule) bottom / 100% 1px no-repeat,
+        linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.07), transparent);
+    opacity: 0;
+    transition: opacity 0.15s ease;
+}
+
+.button_text { position: relative; }
+
+.button:hover .button_lg,
+.button:focus-visible .button_lg { color: #fff; }
+
+.button:hover .button_sl,
+.button:focus-visible .button_sl { opacity: 1; }
+
+/* primary entry is "selected" by default */
+.button--primary .button_lg { color: #fff; }
+.button--primary .button_sl { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition-duration: 0.01ms !important;
     }
-    to {
-        background-position: 0 -800px;
-    }
+    html { scroll-behavior: auto; }
+}
+
+/* =========================================================
+   HUD ARROWS (carousels + photo viewer)
+   Ornate arrowhead (static/img/ui/hud-arrow.svg) instead of ❮ ❯.
+   ========================================================= */
+.buttonCarroussel,
+.pv-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0;                 /* hide the text glyph, aria-label stays */
+}
+
+.buttonCarroussel::before,
+.pv-nav::before {
+    content: "";
+    width: 40px;
+    aspect-ratio: 46 / 36;
+    background: url("../img/ui/hud-arrow.svg") center / contain no-repeat;
+    opacity: 0.75;
+    filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 1px rgba(0, 0, 0, 0.9));
+    transition: transform 0.25s var(--ease), opacity 0.2s ease, filter 0.2s ease;
+}
+
+/* "previous" = mirrored */
+.prev.buttonCarroussel::before,
+.pv-prev::before { transform: scaleX(-1); }
+
+.buttonCarroussel:hover::before,
+.buttonCarroussel:focus-visible::before,
+.pv-nav:hover::before,
+.pv-nav:focus-visible::before {
+    opacity: 1;
+    filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 8px rgba(255, 255, 255, 0.45));
+}
+
+.next.buttonCarroussel:hover::before,
+.pv-next:hover::before { transform: translateX(5px); }
+.prev.buttonCarroussel:hover::before,
+.pv-prev:hover::before { transform: translateX(-5px) scaleX(-1); }
+
+@media (max-width: 600px) {
+    .buttonCarroussel::before,
+    .pv-nav::before { width: 28px; }
 }

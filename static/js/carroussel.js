@@ -6,6 +6,12 @@ document.addEventListener("DOMContentLoaded", () => {
         year.textContent = new Date().getFullYear();
     }
 
+    // Highlight the current page in the nav
+    const page = location.pathname.split("/").pop() || "index.html";
+    document.querySelectorAll(".menu__link").forEach(link => {
+        if (link.getAttribute("href") === page) link.setAttribute("aria-current", "page");
+    });
+
     // Initialize each carousel independently
     document.querySelectorAll(".carousel").forEach(carousel => {
         let index = 0;

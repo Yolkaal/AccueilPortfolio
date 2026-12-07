@@ -1,287 +1,110 @@
+/* =========================================================
+   HOME (index.html) — title screen
+   ========================================================= */
 
-main{
-    display:flex;
-    flex-direction:column;
+main {
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    align-content: center;
-    position:relative;
-    margin: auto;
-    justify-content: space-between;
-}
-
-#profilePic{
-    width:10vw;
-}
-
-.presentation{
-    display:flex;
-    flex-direction:row;
-    background-color: rgba(0, 0, 0, 0.3);
-    backdrop-filter: blur(2px);
-    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3);
-    padding:var(--spacing-base);
-    border-radius: 50px;
-    margin-bottom: 5rem;
-}
-
-.presentation>p{
-    text-align:left;
-    margin:var(--spacing-base);
-}
-
-h1{
-    margin-top:100px;
-    font-family: "Electrolize", monospace;
-    color: var(--color-secondary);
-    line-height: 1.2em;
-    font-size:2vw;
-    margin-bottom:20px;
-    text-shadow:3px 3px var(--color-secondary-shadow);
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: clamp(3rem, 11vh, 7rem) var(--gutter) 0;
     text-align: center;
 }
 
-p{
-    text-align: center;
-    font-size:1vw;
-    color:var(--color-secondary);
-    font-family: "Electrolize", serif;
-    text-shadow:2px 2px var(--color-secondary-shadow);
-    line-height:1.7;
-}
-
-.link-line{
-    color: var(--color-secondary);
-    font-size: 1vw;
-    text-shadow:1px 1px var(--color-secondary-shadow);
-    margin-block:1.5vh;
-
-}
-
-.pixel-link{
-    color: var(--color-secondary);
-    text-shadow:1px 1px var(--color-secondary-shadow);
-    position:relative;
-    transition:color .2s, text-shadow .2s;
-    text-decoration: none;
-}
-
-.pixel-link::after{
-    content:"";
-    position:absolute;
-    left:0;
-    bottom:-3px;
-    width:100%;
-    height:2px;
-    background: var(--color-secondary);
-    transform:scaleX(0);
-    transform-origin:left;
-    transition:transform .2s ease-out;
-}
-
-.pixel-link:hover{
-    color: var(--color-secondary);
-    text-shadow:
-            var(--color-secondary),
-            var(--color-secondary-shadow),;
-}
-
-.pixel-link:hover::after{
-    transform:scaleX(1);
-}
-
-.button {
-    -moz-appearance: none;
-    -webkit-appearance: none;
-    appearance: none;
-    border: none;
-    background: none;
-    color: #0f1923;
-    cursor: pointer;
-    position: relative;
-    padding: 8px;
-    margin-bottom: 20px;
+/* ---------- Kicker + title ---------- */
+.hero-kicker {
+    margin: 0 0 1.25rem;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: 0.35em;
     text-transform: uppercase;
-    font-weight: bold;
-    font-size: 14px;
-    transition: all .15s ease;
+    color: var(--text-faint);
 }
 
-.button::before,
-.button::after {
-    content: '';
-    display: block;
-    position: absolute;
-    right: 0;
-    left: 0;
-    height: calc(50% - 5px);
-    border: 1px solid #7D8082;
-    transition: all .15s ease;
+main > h1 {
+    align-self: stretch;
+    margin-bottom: 2.75rem;
+    font-family: var(--font-epic);
+    font-size: clamp(2.8rem, 8vw, 6.2rem);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    line-height: 1.05;
+    /* engraved look: dark drop + faint light halo */
+    text-shadow:
+        0 2px 0 rgba(0, 0, 0, 0.85),
+        0 0 28px rgba(255, 255, 255, 0.12);
 }
 
-.button::before {
-    top: 0;
-    border-bottom-width: 0;
+/* ---------- Portrait + intro ---------- */
+.presentation {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.75rem;
+    margin-bottom: 3rem;
 }
 
-.button::after {
-    bottom: 0;
-    border-top-width: 0;
+#profilePic {
+    width: 230px;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 1px solid var(--line-strong);
+    padding: 5px;
+    transition: transform 0.4s var(--ease);
 }
 
-.button:active,
-.button:focus {
-    outline: none;
+#profilePic:hover { transform: scale(1.04); }
+
+.presentation > p {
+    max-width: 60ch;
+    margin: 0;
+    font-size: 1.12rem;
+    line-height: 1.75;
+    color: var(--text-muted);
 }
 
-.button:active::before,
-.button:active::after {
-    right: 3px;
-    left: 3px;
+/* ---------- Menu (stacked, like a title screen) ---------- */
+main > a.button + a.button { margin-top: 1.25rem; }
+
+main > a.button .button_lg {
+    min-width: 360px;
+    justify-content: center;
+    padding: 0.9rem 2rem;
+    font-size: 1.3rem;
 }
 
-.button:active::before {
-    top: 3px;
+/* ---------- Links ---------- */
+#links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem 2.5rem;
+    margin-top: 3.5rem;
 }
 
-.button:active::after {
-    bottom: 3px;
+.link-line { margin: 0; }
+
+.pixel-link {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    text-decoration: none;
+    transition: color 0.15s ease;
 }
 
-.button_lg {
-    position: relative;
-    display: block;
-    padding: 10px 20px;
-    color: #fff;
-    background-color: #0f1923;
-    overflow: hidden;
-    box-shadow: inset 0 0 0 1px transparent;
-}
+.pixel-link:hover { color: #fff; }
 
-.button_lg::before {
-    content: '';
-    display: block;
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 2px;
-    height: 2px;
-    background-color: #0f1923;
-}
-
-.button_lg::after {
-    content: '';
-    display: block;
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    width: 4px;
-    height: 4px;
-    background-color: #0f1923;
-    transition: all .2s ease;
-}
-
-.button_sl {
-    display: block;
-    position: absolute;
-    top: 0;
-    bottom: -1px;
-    left: -8px;
-    width: 0;
-    background-color:var(--color-primary);
-    transform: skew(-15deg);
-    transition: all .2s ease;
-}
-
-.button_text {
-    position: relative;
-}
-
-.button:hover {
-    color: #0f1923;
-}
-
-.button:hover .button_sl {
-    width: calc(100% + 15px);
-}
-
-.button:hover .button_lg {
-    color: #020222;
-}
-
-.button:hover .button_lg::after {
-    background-color: #fff;
-}
-@media screen and (max-width: 1024px) {
-
-    #profilePic{
-        width: 18vw;
-    }
-
-    h1{
-        font-size: 4vw;
-        margin-top: 80px;
-    }
-
-    p,
-    .link-line{
-        font-size: 2vw;
-    }
-
-    .presentation{
-        flex-direction: column;
-        align-items: center;
-        border-radius: 30px;
-    }
-
-    .presentation > p{
-        text-align: center;
-    }
-}
-
-/* Mobiles */
+/* ---------- Responsive ---------- */
 @media screen and (max-width: 600px) {
-
-    main{
-        justify-content: flex-start;
-        padding: 20px;
-    }
-
-    #profilePic{
-        width: 35vw;
-    }
-
-    h1{
-        font-size: 6vw;
-        margin-top: 60px;
-        text-shadow: 2px 2px var(--color-secondary-shadow);
-    }
-
-    p{
-        font-size: 3.8vw;
-        line-height: 1.6;
-        text-shadow: 1px 1px var(--color-secondary-shadow);
-    }
-
-    .link-line{
-        font-size: 3.5vw;
-    }
-
-    .presentation{
-        flex-direction: column;
-        padding: 20px;
-        border-radius: 25px;
-    }
-
-    .presentation > p{
-        margin: 10px 0;
-        text-align: center;
-    }
-
-    .button{
-        font-size: 12px;
-    }
-
-    .button_lg{
-        padding: 12px 18px;
-    }
+    .hero-kicker { font-size: 0.85rem; letter-spacing: 0.22em; }
+    main > a.button { align-self: stretch; }
+    main > a.button .button_lg { min-width: 0; width: 100%; }
+    #profilePic { width: 170px; height: 170px; }
+    .presentation > p { font-size: 1.05rem; }
 }

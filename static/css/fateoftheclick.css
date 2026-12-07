@@ -1,46 +1,169 @@
-section h1 {
-    align-items: center;
-    align-content: center;
-    text-align: center;
-    margin: auto;
-    padding-block: 3vw;
+/* =========================================================
+   PROJECT DETAIL PAGES
+   (fate_of_the_click, lycanth, spellnblade, tcg, simEngine, onlyvans, ctf)
+   ========================================================= */
+
+main > section {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: clamp(3rem, 8vh, 5rem) var(--gutter) 0;
 }
 
+/* carousel / media wrapper articles */
+section > article:not(.descriptor) { margin-bottom: 3rem; }
+
+/* ---------- Content panels ---------- */
 .descriptor {
     display: flex;
-    flex-direction: row;
-    width: 70vw;
-    margin-inline: auto;
-    margin: 3rem auto;
-    aspect-ratio: auto;
+    align-items: flex-start;
+    gap: 2.5rem;
+    margin: 0 0 1.75rem;
+    padding: 2.25rem 2rem;
 }
 
-.descriptor div{
-    display: flex;
-    flex-direction: column;
-    padding: 3vw;
-    margin: auto;
+.descriptor > div {
+    flex: 1;
+    min-width: 0;
 }
+
+.descriptor p {
+    max-width: 72ch;
+    margin: 0;
+    color: var(--text-muted);
+    line-height: 1.75;
+}
+
+.descriptor p + p,
+.descriptor p + ul,
+.descriptor ul + p { margin-top: 1rem; }
+
+/* side image */
+.descriptor > img {
+    flex: 0 0 auto;
+    width: 42% !important;   /* overrides inline widths in tcg.htm */
+    max-width: 460px;
+    height: auto;
+    border: 1px solid var(--line);
+}
+
+/* enemy sprites (Fate of the Click) — inventory slots */
+.descriptor > div > div {
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+}
+
 .imgMob {
-    width: 10vw;
+    width: 74px;
+    height: 74px;
+    object-fit: contain;
+    padding: 0.7rem;
     image-rendering: pixelated;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--line);
+    transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
-.descriptor img:not(.imgMob){
-    width: 15vw;
-    margin-block: auto;
-    border-radius:1rem;
-    margin-right: 2vw;
+.imgMob:hover {
+    border-color: var(--line-strong);
+    background: rgba(255, 255, 255, 0.07);
 }
 
+/* ---------- Project meta = character stats line ---------- */
+.project-meta {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    margin: -1.25rem 0 3rem;
+}
 
+.project-meta::before,
+.project-meta::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--rule);
+}
+.project-meta::before { top: 0; }
+.project-meta::after  { bottom: 0; }
 
-.descriptor div{
-    background: rgba(0,0,0,0.3);
-    padding: 2vw;
-    border-left: solid 5px var(--color-primary);
-    border-radius: 30px;
+.project-meta > div {
+    padding: 1rem 1.2rem;
+    text-align: center;
+}
+
+.project-meta dt {
+    margin-bottom: 0.2rem;
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+}
+
+.project-meta dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+/* first item = my role, brightest */
+.project-meta > div:first-child dd { color: #fff; }
+
+/* ---------- Media block (trailer + itch widget) ---------- */
+.media h2 {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: 0.28em;
+    color: var(--gold);
+    margin: 0 0 0.9rem;
+}
+
+.media h2:not(:first-child) { margin-top: 2.5rem; }
+
+.video-frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    border: 1px solid var(--line);
+}
+
+.video-frame iframe {
+    position: absolute;
+    inset: 0;
     width: 100%;
-    margin-block: 0;
+    height: 100%;
+    border: 0;
 }
 
+.itch-widget {
+    display: block;
+    width: 100%;
+    max-width: 552px;
+    height: 167px;
+    border: 0;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 760px) {
+    .descriptor {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1.5rem;
+        padding: 1.75rem 1.25rem;
+    }
+
+    .descriptor > img {
+        width: 100% !important;
+        max-width: none;
+    }
+}
