@@ -144,6 +144,26 @@ article .button:focus-visible { --active: 1; }
     transition: width 0.3s var(--ease);
 }
 
+/* ---------- Software icons ---------- */
+.tools_list li {
+    padding: 0.75rem 0 0.75rem 84px;
+    margin-bottom: 1rem;
+}
+
+.tools_list li::before {
+    display: none;
+}
+
+.tool_ico {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
     main { grid-template-columns: 1fr; }
