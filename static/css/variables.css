@@ -5,7 +5,7 @@
    selection = brighter white.
    Loaded first on every page.
    ========================================================= */
-@import url('https://fonts.googleapis.com/css2?family=Metamorphous&family=Fondamento&family=Barlow+Condensed:wght@300;400;500;600&family=Barlow:ital,wght@0,300;0,400;0,500;1,300&family=IBM+Plex+Mono:wght@400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Metamorphous&family=Uncial+Antiqua&family=Fondamento&family=Barlow+Condensed:wght@300;400;500;600&family=Barlow:ital,wght@0,300;0,400;0,500;1,300&family=IBM+Plex+Mono:wght@400&display=swap');
 
 :root {
     /* --- Greys --- */
@@ -39,7 +39,7 @@
 
     /* --- Type --- */
     --font-title:   "Fondamento", Georgia, serif;          /* titles */
-    --font-epic:    "Metamorphous", Georgia, serif;   /* home title only */
+    --font-epic:    "Fondamento", Georgia, serif;   /* home title only */
     --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;   /* menus, labels */
     --font-body:    "Barlow", "Segoe UI", sans-serif;
     --font-mono:    "IBM Plex Mono", ui-monospace, monospace;
